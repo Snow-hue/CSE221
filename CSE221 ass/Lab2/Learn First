@@ -1,0 +1,106 @@
+For A to C:
+
+1. Learn two pointers first
+2.Arrays.sort(idx, (a, b) -> Integer.compare(arr[a], arr[b])); // used to sort using compare to
+3. int[] arr = Arrays.copyOfRange(arr, 0, mid) // used to copy array
+
+
+For problem E: 
+// count sort
+import java.util.Arrays;
+
+public class CountingSort {
+
+    public static int[] countingSort(int[] arr) {
+        int n = arr.length;
+
+        // find max value
+        int maxVal = arr[0];
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > maxVal) maxVal = arr[i];
+        }
+
+        int[] cntArr = new int[maxVal + 1];
+
+        // initialize count array (Java already does this, but it's explicit)
+        for (int i = 0; i <= maxVal; i++) {
+            cntArr[i] = 0;
+        }
+
+        // count frequency of each element
+        for (int i = 0; i < n; i++) {
+            cntArr[arr[i]]++;
+        }
+
+        // compute prefix sum
+        for (int i = 1; i <= maxVal; i++) {
+            cntArr[i] += cntArr[i - 1]; // summing right to left
+        }
+
+        // build output array
+        int[] ans = new int[n];
+        for (int i = n - 1; i >= 0; i--) {
+            int v = arr[i]; // store value
+            ans[cntArr[v] - 1] = v; // put v in end index
+            cntArr[v]--; // decrement xount
+        }
+
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {4, 2, 2, 8, 3, 3, 1};
+        int[] sorted = countingSort(arr);
+        System.out.println(Arrays.toString(sorted)); // [1, 2, 2, 3, 3, 4, 8]
+    }
+}
+
+For problem F to H:
+
+// binary sort
+import java.io.*;
+import java.util.*;
+
+public class BinarySearch {
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        int n = Integer.parseInt(st.nextToken());
+        int target = Integer.parseInt(st.nextToken());
+
+        int[] arr = new int[n];
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i < n; i++) {
+            arr[i] = Integer.parseInt(st.nextToken());
+        }
+
+        // array must be sorted
+        Arrays.sort(arr);
+
+        int left = 0;
+        int right = n - 1;
+        int ans = -1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (arr[mid] == target) {
+                ans = mid;
+                break;
+            } else if (arr[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        System.out.println(ans);   // index, or -1 if not found
+    }
+}
+
+// tips:
+
+Question	Technique
+Am I searching over possible answers (a number) and can test each one?	Binary search on the answer
+Am I searching for a subarray/pair within the given array?	Two pointers
+Is the array sorted and I need a specific element or position?	Plain binary search

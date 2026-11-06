@@ -1,0 +1,64 @@
+import java.io.*;
+import java.util.*;
+
+For problem A to E:
+public static void main(String args[]) throws Exception { // buffer throws exception
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); // replaces input Scanner
+        PrintWriter pw = new PrintWriter(System.out); // replaces system.out.println
+        int size = Integer.parseInt(br.readLine()); // this is how u take input, it reads whole line
+    
+        StringTokenizer st = new StringTokenizer(br.readLine()); // takes input as a whole and can separate in spaces
+        // example
+        for(int i = 0; i < arr.length; i++) {
+            arr[i] = Integer.parseInt(st.nextToken());
+        }
+        // instead of creating n number of arrays use StringBuilder
+        StringBuilder ops = new StringBuilder();
+        // add as necessary (append)
+        ops.append(i+1).append(" ").append(i+3).append('\n');
+
+        // to print some thing 
+        pw.println("You are gay");
+        // it prints altogether using flush or close
+        pw.flush(); // dont forget to write it in end negga, u can write it initially if u r like me
+}
+For problem F to H:
+// learn Selection sort first
+public class SelectionSort {
+
+    static void selectionSort(int[] arr) {
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            int minIdx = i;                      // assume current spot holds the min
+
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[minIdx]) {
+                    minIdx = j;                  // found a smaller one
+                } // swapping happens ones per pass
+            }
+
+            // swap the min into position i
+            int temp = arr[minIdx];
+            arr[minIdx] = arr[i];
+            arr[i] = temp;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {64, 25, 12, 22, 11};
+        selectionSort(arr);
+        System.out.println(java.util.Arrays.toString(arr));  // [11, 12, 22, 25, 64]
+    }
+
+    // another sorting way to sort based on which comes first or last
+    Arrays.sort(order, (x, y) -> {
+            if(!(names[x]).equals(names[y])) {
+                return names[x].compareTo(names[y]); //earlier firsst
+            }
+            if(!(time[x]).equals(time[y])) {
+                return time[y].compareTo(time[x]); // latest fast
+            }
+            return x - y;
+        });
+}
