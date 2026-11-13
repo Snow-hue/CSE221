@@ -47,3 +47,4 @@ public class G {
         post[postIdx++] = root;
     }
 }
+// mistake: write condition first

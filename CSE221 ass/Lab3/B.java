@@ -1,4 +1,3 @@
-
 package Lab3;
 import java.util.*;
 import java.io.*;
@@ -199,3 +198,8 @@ public class B {
         return count;
     }
 }
+// Mistakes :
+// 1. r++ instead of r--
+// 2. for non pos numbers it starts from neg as neg elements are already done
+// 3. we are comparing if left strictly greater than square of right, remember that
+// 4. if we find one that meets 3, rest auto bigger as its sorted so just minus l from left

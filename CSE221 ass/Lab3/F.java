@@ -31,3 +31,5 @@ public class F {
         buildOrderBst(a, mid + 1,  r, res);
     }
 }
+// Mistakes:
+// 1. we are putting mid so mid - 1 and + 1

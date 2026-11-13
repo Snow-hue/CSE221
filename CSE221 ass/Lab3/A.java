@@ -71,3 +71,5 @@ public class A {
         return a;
     }
 }
+
+//Mistakes: in ms only take arr, l and r isnt required as we are using only len and mid

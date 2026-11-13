@@ -1,3 +1,4 @@
+package Lab3;
 import java.util.*;
 import java.io.*;
 
@@ -61,3 +62,7 @@ public class E {
         return s;
     }
 }
+
+// Mistake:
+// 1. p comes before s
+// 2. brackets and mods

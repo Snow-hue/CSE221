@@ -53,6 +53,10 @@ public class H {
     }
 }
 
+// Mistake:
+// 1. fill from back
+// 2. right left root (opposite of post)
+
 
 
 
