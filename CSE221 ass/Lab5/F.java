@@ -19,56 +19,54 @@ public class F {
             graph.add(new ArrayList<>());
         }
 
-        for(int i = 0; i < roads; i++) {
-           st = new StringTokenizer(br.readLine());
-           int u = Integer.parseInt(st.nextToken());
-           int v = Integer.parseInt(st.nextToken());
+        for (int i = 0; i < roads; i++) {
+            st = new StringTokenizer(br.readLine());
+            int u = Integer.parseInt(st.nextToken());
+            int v = Integer.parseInt(st.nextToken());
 
-           graph.get(u).add(v);
-           graph.get(v).add(u); // undirected
+            graph.get(u).add(v);
+            graph.get(v).add(u); // undirected
         }
 
-         for (int i = 1; i<= cities; i++) {
-            Collections.sort(graph.get(i));
-        } // sorting elems of each lists so smol comes first
-
-        // arraylist creation done
-        while(query-- > 0) {
-        st = new StringTokenizer(br.readLine());
-        int x = Integer.parseInt(st.nextToken());
-        int y = Integer.parseInt(st.nextToken());
-
-        if(bfs(graph, x, y)) {
-          pw.println("YES");
+        // label every city with its component number (done ONCE)
+        int[] comp = new int[cities + 1];   // 0 = not labeled yet
+        int id = 0;
+        for (int i = 1; i <= cities; i++) {
+            if (comp[i] == 0) {
+                id++;
+                bfs(graph, i, comp, id);
+            }
         }
-        else {
-            pw.println("NO");
+
+        // each query is now just a comparison
+        while (query-- > 0) {
+            st = new StringTokenizer(br.readLine());
+            int x = Integer.parseInt(st.nextToken());
+            int y = Integer.parseInt(st.nextToken());
+
+            if (comp[x] == comp[y]) {
+                pw.println("YES");
+            } else {
+                pw.println("NO");
+            }
         }
+        pw.close();
     }
-       pw.close();
-    }
-    public static boolean bfs(ArrayList<ArrayList<Integer>> graph, int src, int dest) {
+
+    // marks every node reachable from src with the given component id
+    public static void bfs(ArrayList<ArrayList<Integer>> graph, int src, int[] comp, int id) {
         Queue<Integer> q = new ArrayDeque<>();
-        boolean ok = false;
-        boolean[] visited = new boolean[cities + 1];
-
-        visited[src] = true;
+        comp[src] = id;
         q.offer(src);
 
-        while(!(q.isEmpty())) {
+        while (!q.isEmpty()) {
             int u = q.poll();
-            if(u == dest) {
-                ok = true;
-                break;
-            }
-
-            for(int v : graph.get(u)) {
-                if(!visited[v]) {
-                    visited[v] = true;
+            for (int v : graph.get(u)) {
+                if (comp[v] == 0) {   // not labeled = not visited
+                    comp[v] = id;
                     q.offer(v);
                 }
             }
         }
-        return ok;
     }
 }
