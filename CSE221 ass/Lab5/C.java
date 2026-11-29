@@ -41,7 +41,6 @@ public class C {
             Collections.sort(graph.get(i));
         }
 
-        int[] dist = new int[vtx + 1];
         int[] parent = new int[vtx + 1];
         Queue<Integer> q = new ArrayDeque<>();
         boolean[] visited = new boolean[vtx + 1];
