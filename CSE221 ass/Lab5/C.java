@@ -64,7 +64,7 @@ public class C {
         int temp = dest; // traversing from end because its 
         // guaranteed it has a parent and no choices to make like start
         Deque<Integer> stack = new ArrayDeque<>();
-        if(parent[dest] != 0) {
+        if(parent[dest] != -1) {
             while(temp != src) {
             stack.push(temp); // pushing current node
             temp = parent[temp]; // update temp to nodes parent
