@@ -33,9 +33,9 @@ public class B {
         Queue<Integer> queue = new ArrayDeque<>();
         queue.offer(i);
         color[i] = 1;
-        int r = 0;
+        int r = 1; // counts start nodes and marks it colored 
         int h = 0;
-        r++;
+        
         while (!queue.isEmpty()) {
             int curr = queue.poll();
             
