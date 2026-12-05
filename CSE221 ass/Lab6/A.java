@@ -4,7 +4,6 @@ import java.io.*;
 
 public class A {
     static int courses;
-    static StringBuilder ans = new StringBuilder();
     static int[] indegree;
     static int count;
     public static void main(String[] args) throws Exception {
@@ -33,6 +32,7 @@ public class A {
             }
 
             count = 0; 
+            StringBuilder ans = new StringBuilder();
             Queue<Integer> q = new ArrayDeque<>();
 
             for(int i = 1; i <= courses; i++) {
