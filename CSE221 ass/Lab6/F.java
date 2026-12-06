@@ -54,7 +54,7 @@ public class F {
         PriorityQueue<Integer> q = new PriorityQueue<>(); // min heap -> smol comes first
         int total = 0; // counts distincts letters
         for(int c = 0; c < 26; c++) {
-            if(seen[c]) {
+            if(seen[c]) { // seen true means it exist in my input
                 total++;
                 if(indeg[c] == 0) q.offer(c);
             }
@@ -73,7 +73,7 @@ public class F {
             }
         }
 
-        if(sb.length() < total) { // if less, indeg didnt reach 0
+        if(sb.length() < total) { // if less, indeg didnt reach 0, cycle exists 
             pw.println(-1);
         }
         else {
